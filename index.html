@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guías para Familias – Escolaris Plan Regular 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#244b5a;--navy-dark:#1a3844;
+  --orange:#db6015;--yellow:#f7be00;
+  --brick:#993921;--cream:#fdf8f0;
+  --white:#fff;--light-blue:#e8f0f3;
+  --soft-green:#2a7d5f;--soft-purple:#5e4b8b;
+  --teal:#2d8c7e;
+}
+body{
+  font-family:'Nunito',sans-serif;
+  background:#1a1a1a;color:var(--navy);
+  min-height:100vh;overflow:hidden;
+}
+
+/* ════════════════════════════
+   SLIDE ENGINE
+   ════════════════════════════ */
+.deck{display:none;width:100vw;height:100vh;position:relative;}
+.deck.active{display:block;}
+
+.slide{
+  display:none;width:100%;height:100%;
+  position:absolute;top:0;left:0;
+  overflow-y:auto;
+}
+.slide.active{display:flex;}
+
+.slide-inner{
+  width:100%;min-height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:60px 80px;
+}
+
+/* Navigation */
+.nav-arrows{
+  position:fixed;bottom:32px;right:40px;
+  display:flex;gap:12px;z-index:100;
+}
+.nav-btn{
+  width:52px;height:52px;border-radius:50%;
+  border:none;cursor:pointer;
+  font-size:22px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+.nav-prev{background:white;color:var(--navy);}
+.nav-next{background:var(--navy);color:white;}
+.nav-btn:hover{transform:scale(1.1);}
+.nav-btn:disabled{opacity:.3;cursor:default;transform:none;}
+
+.nav-home{
+  position:fixed;top:24px;left:32px;z-index:100;
+  padding:10px 20px;background:rgba(255,255,255,.95);
+  border:2px solid #dce4ea;border-radius:10px;
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:14px;color:var(--navy);cursor:pointer;
+  transition:all .2s;backdrop-filter:blur(8px);
+}
+.nav-home:hover{background:var(--light-blue);border-color:var(--navy);}
+
+.slide-counter{
+  position:fixed;bottom:40px;left:40px;z-index:100;
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:14px;color:rgba(255,255,255,.5);
+  background:rgba(0,0,0,.3);padding:8px 16px;
+  border-radius:20px;backdrop-filter:blur(8px);
+}
+
+/* ════════════════════════════
+   COVER SLIDE
+   ════════════════════════════ */
+.cover-slide .slide-inner{
+  background:
+    radial-gradient(ellipse at 20% 80%,rgba(247,190,0,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 20%,rgba(219,96,21,.06) 0%,transparent 50%),
+    linear-gradient(160deg,#f0f6f8 0%,var(--cream) 100%);
+}
+
+.cover-brand{
+  display:flex;align-items:center;gap:14px;margin-bottom:16px;
+}
+.cover-dot{width:16px;height:16px;border-radius:50%;background:var(--yellow);}
+.cover-brand-name{
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:18px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--navy);opacity:.5;
+}
+
+.cover-title{
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:clamp(36px,6vw,56px);text-align:center;
+  color:var(--navy);margin-bottom:8px;line-height:1.15;
+}
+.cover-title span{color:var(--orange);}
+.cover-sub{
+  font-size:20px;color:var(--navy);opacity:.55;
+  text-align:center;margin-bottom:56px;font-weight:600;
+}
+
+.cards-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:32px;max-width:860px;width:100%;
+}
+.portal-card{
+  background:var(--white);border-radius:24px;
+  padding:44px 36px;cursor:pointer;
+  box-shadow:0 4px 30px rgba(36,75,90,.08);
+  border:2px solid transparent;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  position:relative;overflow:hidden;
+}
+.portal-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:6px;transition:height .3s;
+}
+.portal-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 16px 48px rgba(36,75,90,.15);
+}
+.portal-card:hover::before{height:8px;}
+
+.card-comunicacion::before{background:linear-gradient(90deg,var(--soft-green),var(--teal));}
+.card-comunicacion:hover{border-color:var(--teal);}
+.card-alertas::before{background:linear-gradient(90deg,var(--orange),var(--brick));}
+.card-alertas:hover{border-color:var(--orange);}
+
+.card-icon{
+  width:76px;height:76px;border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;margin-bottom:22px;
+}
+.card-comunicacion .card-icon{background:#eaf6f3;}
+.card-alertas .card-icon{background:#fff4ec;}
+
+.card-title{
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:22px;margin-bottom:12px;line-height:1.3;
+}
+.card-comunicacion .card-title{color:var(--teal);}
+.card-alertas .card-title{color:var(--orange);}
+
+.card-desc{font-size:16px;color:#5a7a8a;line-height:1.6;margin-bottom:22px;}
+
+.card-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:16px;padding:12px 24px;border-radius:12px;
+  transition:all .2s;
+}
+.card-comunicacion .card-cta{background:var(--teal);color:white;}
+.card-alertas .card-cta{background:var(--orange);color:white;}
+.portal-card:hover .card-cta{transform:translateX(4px);}
+
+/* ════════════════════════════
+   CONTENT SLIDES - SHARED
+   ════════════════════════════ */
+.s-bg-white .slide-inner{background:var(--white);}
+.s-bg-cream .slide-inner{background:var(--cream);}
+.s-bg-navy .slide-inner{background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:white;}
+.s-bg-green .slide-inner{background:linear-gradient(135deg,#eaf6f3,#d8eee8);color:var(--navy);}
+.s-bg-warm .slide-inner{background:#fff8f2;color:var(--navy);}
+.s-bg-light .slide-inner{background:var(--light-blue);color:var(--navy);}
+.s-bg-purple .slide-inner{background:#f4f0fa;color:var(--navy);}
+
+.s-brand{
+  display:flex;align-items:center;gap:10px;margin-bottom:32px;
+}
+.s-brand-dot{width:10px;height:10px;border-radius:50%;background:var(--yellow);}
+.s-brand-name{
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.4;
+}
+.s-bg-navy .s-brand-name{opacity:.5;color:white;}
+
+.s-title{
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:clamp(28px,4.5vw,42px);line-height:1.25;
+  text-align:center;margin-bottom:16px;max-width:750px;
+}
+.s-title span{color:var(--yellow);}
+.s-title .hl-green{color:var(--teal);}
+.s-title .hl-orange{color:var(--orange);}
+.s-title .hl-brick{color:var(--brick);}
+.s-title .hl-purple{color:var(--soft-purple);}
+
+.s-subtitle{
+  font-size:clamp(16px,2.2vw,20px);text-align:center;
+  opacity:.65;margin-bottom:40px;max-width:650px;
+  line-height:1.5;font-weight:600;
+}
+.s-bg-navy .s-subtitle{opacity:.6;color:rgba(255,255,255,.8);}
+
+.s-icon-big{font-size:60px;margin-bottom:20px;}
+
+/* Check cards */
+.s-cards{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:18px;max-width:740px;width:100%;
+}
+.s-card{
+  background:white;border-radius:16px;padding:22px 24px;
+  box-shadow:0 2px 12px rgba(36,75,90,.06);
+  display:flex;align-items:flex-start;gap:14px;
+  border-left:4px solid var(--navy);
+}
+.s-card-emoji{font-size:24px;flex-shrink:0;margin-top:2px;}
+.s-card-text{font-size:clamp(14px,1.8vw,17px);line-height:1.55;font-weight:600;}
+.s-card-text strong{color:var(--navy);}
+
+.s-card.green{border-left-color:var(--soft-green);}
+.s-card.orange{border-left-color:var(--orange);}
+.s-card.teal{border-left-color:var(--teal);}
+.s-card.brick{border-left-color:var(--brick);}
+.s-card.purple{border-left-color:var(--soft-purple);}
+
+/* Steps flow for slides */
+.s-steps{
+  display:flex;flex-direction:column;gap:0;
+  max-width:620px;width:100%;
+}
+.s-step{
+  background:white;border-radius:14px;padding:16px 22px;
+  display:flex;align-items:center;gap:16px;
+  box-shadow:0 2px 10px rgba(36,75,90,.06);
+  border-left:4px solid var(--navy);
+}
+.s-step-num{
+  flex-shrink:0;width:38px;height:38px;border-radius:50%;
+  background:var(--navy);color:white;
+  font-family:'Quicksand',sans-serif;font-weight:800;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.s-step-emoji{font-size:24px;flex-shrink:0;}
+.s-step-text{font-size:clamp(15px,1.9vw,18px);line-height:1.5;font-weight:600;}
+.s-step-text strong{color:var(--navy);}
+.s-step.final{border-left-color:var(--orange);background:#fff8f2;}
+.s-step.final .s-step-num{background:var(--orange);}
+.s-step.final .s-step-text strong{color:var(--orange);}
+
+.s-arrow{
+  display:flex;justify-content:center;padding:3px 0;
+  color:var(--navy);opacity:.3;
+}
+.s-arrow svg{width:28px;height:28px;}
+
+/* Pillars */
+.s-pillars{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;max-width:720px;width:100%;
+}
+.s-pillar{
+  background:white;border-radius:16px;padding:24px 16px;
+  text-align:center;box-shadow:0 2px 12px rgba(36,75,90,.06);
+  border-top:4px solid var(--teal);
+}
+.s-pillar-emoji{font-size:36px;margin-bottom:10px;}
+.s-pillar-label{
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:clamp(13px,1.6vw,16px);color:var(--navy);line-height:1.3;
+}
+
+/* Not banner */
+.s-not{
+  background:white;border-radius:18px;padding:32px 36px;
+  display:flex;align-items:center;gap:24px;
+  border:3px dashed var(--orange);max-width:700px;
+  box-shadow:0 4px 20px rgba(36,75,90,.06);
+}
+.s-not-emoji{font-size:48px;flex-shrink:0;}
+.s-not-text{font-size:clamp(16px,2vw,20px);line-height:1.6;font-weight:600;}
+.s-not-text strong{color:var(--orange);}
+
+/* Timeline cards */
+.s-tl-card{
+  background:white;border-radius:18px;padding:28px 32px;
+  max-width:650px;width:100%;
+  box-shadow:0 4px 20px rgba(36,75,90,.06);
+  border-left:6px solid var(--navy);
+}
+.s-tl-card.c-orange{border-left-color:var(--orange);}
+.s-tl-card.c-purple{border-left-color:var(--soft-purple);}
+.s-tl-card.c-teal{border-left-color:var(--teal);}
+.s-tl-card.c-green{border-left-color:var(--soft-green);}
+
+.s-tl-step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;
+  color:white;font-family:'Quicksand',sans-serif;
+  font-weight:800;font-size:18px;margin-bottom:14px;
+}
+.s-tl-step-num.bg-navy{background:var(--navy);}
+.s-tl-step-num.bg-orange{background:var(--orange);}
+.s-tl-step-num.bg-purple{background:var(--soft-purple);}
+.s-tl-step-num.bg-teal{background:var(--teal);}
+.s-tl-step-num.bg-green{background:var(--soft-green);}
+
+.s-tl-title{
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:clamp(18px,2.5vw,24px);margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.s-tl-text{
+  font-size:clamp(15px,2vw,18px);line-height:1.7;
+  color:#3a5a6a;
+}
+.s-tl-text strong{color:var(--navy);}
+.s-tl-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:14px;padding:8px 16px;border-radius:10px;
+  font-size:14px;font-weight:700;
+}
+
+/* Golden rule cards */
+.s-golden-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:24px;max-width:700px;width:100%;
+}
+.s-golden-card{
+  background:rgba(255,255,255,.1);border-radius:18px;
+  padding:32px 24px;text-align:center;
+  border:1px solid rgba(255,255,255,.12);
+}
+.s-golden-label{
+  font-size:clamp(14px,1.8vw,17px);font-weight:600;
+  opacity:.7;margin-bottom:14px;line-height:1.4;
+}
+.s-golden-emoji{font-size:44px;margin-bottom:10px;}
+.s-golden-action{
+  font-family:'Quicksand',sans-serif;font-weight:700;
+  font-size:clamp(18px,2.2vw,22px);line-height:1.3;
+}
+.s-golden-action span{color:var(--yellow);}
+
+/* CTA cards for alert deck */
+.s-cta-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;max-width:700px;width:100%;
+}
+.s-cta-card{
+  background:rgba(255,255,255,.12);border-radius:16px;
+  padding:24px;border:1px solid rgba(255,255,255,.1);
+  text-align:center;
+}
+.s-cta-emoji{font-size:36px;margin-bottom:10px;}
+.s-cta-label{
+  font-size:clamp(14px,1.8vw,17px);font-weight:700;
+  line-height:1.5;opacity:.9;
+}
+
+@media(max-width:700px){
+  .slide-inner{padding:40px 28px;}
+  .cards-grid{grid-template-columns:1fr;}
+  .s-cards{grid-template-columns:1fr;}
+  .s-pillars{grid-template-columns:1fr 1fr;}
+  .s-golden-grid,.s-cta-grid{grid-template-columns:1fr;}
+  .s-not{flex-direction:column;text-align:center;padding:24px;}
+  .nav-arrows{bottom:20px;right:20px;}
+  .nav-home{top:16px;left:16px;font-size:12px;padding:8px 14px;}
+  .slide-counter{bottom:24px;left:20px;font-size:12px;}
+  .portal-card{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     DECK 0: PORTADA / MENÚ
+     ════════════════════════════════════════ -->
+<div class="deck active" id="deck-cover">
+  <div class="slide active cover-slide">
+    <div class="slide-inner">
+      <div class="cover-brand">
+        <div class="cover-dot"></div>
+        <span class="cover-brand-name">Escolaris</span>
+      </div>
+      <h1 class="cover-title">Guías para <span>Familias</span></h1>
+      <p class="cover-sub">Plan Regular 2026 · Coordinación Académica</p>
+      <div class="cards-grid">
+        <div class="portal-card card-comunicacion" onclick="openDeck('com')">
+          <div class="card-icon">💬</div>
+          <div class="card-title">¿Cómo comunicarte con tu tutor en Canvas?</div>
+          <div class="card-desc">Canales correctos, pasos para enviar mensajes y regla de oro.</div>
+          <div class="card-cta">Ver presentación →</div>
+        </div>
+        <div class="portal-card card-alertas" onclick="openDeck('alert')">
+          <div class="card-icon">🔔</div>
+          <div class="card-title">¿Qué pasa después de una Alerta Académica?</div>
+          <div class="card-desc">Propósito, proceso y cómo apoyar desde casa.</div>
+          <div class="card-cta">Ver presentación →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     DECK 1: COMUNICACIÓN CON EL TUTOR
+     ════════════════════════════════════════ -->
+<div class="deck" id="deck-com">
+
+  <!-- Slide 1: Título -->
+  <div class="slide s-bg-navy">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">💬</div>
+      <h2 class="s-title">¿Cómo comunicarte <span>eficazmente</span> con tu tutor en Canvas?</h2>
+      <p class="s-subtitle">Usa el canal correcto y recibe apoyo más rápido.</p>
+    </div>
+  </div>
+
+  <!-- Slide 2: Comentarios en tarea -->
+  <div class="slide s-bg-green">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">💬</div>
+      <h2 class="s-title">Comentarios en una <span class="hl-green">tarea</span></h2>
+      <p class="s-subtitle">¿Cuándo usarlos?</p>
+      <div class="s-cards">
+        <div class="s-card green"><div class="s-card-emoji">📝</div><div class="s-card-text">Cuando vas a <strong>entregar una actividad</strong></div></div>
+        <div class="s-card green"><div class="s-card-emoji">↩️</div><div class="s-card-text">Para <strong>responder observaciones</strong> del tutor</div></div>
+        <div class="s-card green"><div class="s-card-emoji">❓</div><div class="s-card-text">Para <strong>aclaraciones breves</strong> sobre esa tarea</div></div>
+        <div class="s-card green"><div class="s-card-emoji">📎</div><div class="s-card-text">Cuando adjuntas una <strong>corrección o nuevo archivo</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Mensaje directo -->
+  <div class="slide s-bg-warm">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">📩</div>
+      <h2 class="s-title">Mensaje directo o <span class="hl-orange">correo institucional</span></h2>
+      <p class="s-subtitle">Úsalos para situaciones importantes</p>
+      <div class="s-cards">
+        <div class="s-card orange"><div class="s-card-emoji">🚨</div><div class="s-card-text"><strong>Dudas urgentes</strong></div></div>
+        <div class="s-card orange"><div class="s-card-emoji">🖥️</div><div class="s-card-text"><strong>Problemas técnicos</strong></div></div>
+        <div class="s-card orange"><div class="s-card-emoji">📋</div><div class="s-card-text"><strong>Ausencias</strong> o justificativos</div></div>
+        <div class="s-card orange"><div class="s-card-emoji">💡</div><div class="s-card-text"><strong>Consultas importantes</strong></div></div>
+        <div class="s-card orange"><div class="s-card-emoji">🤝</div><div class="s-card-text"><strong>Situaciones personales</strong></div></div>
+        <div class="s-card orange"><div class="s-card-emoji">📚</div><div class="s-card-text">Solicitud de <strong>apoyo académico</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Cómo encontrar correo -->
+  <div class="slide s-bg-light">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">🔍</div>
+      <h2 class="s-title">¿Cómo encontrar el correo de tu tutor?</h2>
+      <p class="s-subtitle">Muy fácil — está en Canvas</p>
+      <div class="s-tl-card">
+        <div class="s-tl-title">📧 Página de inicio del curso</div>
+        <p class="s-tl-text">El correo electrónico de tu tutor lo puedes encontrar en la <strong>página de inicio de cada curso</strong> dentro de Canvas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Pasos 1–4 -->
+  <div class="slide s-bg-cream">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <h2 class="s-title" style="font-size:clamp(22px,3.5vw,32px);">📩 Enviar un mensaje en Canvas</h2>
+      <p class="s-subtitle">Pasos 1 a 4</p>
+      <div class="s-steps">
+        <div class="s-step"><div class="s-step-num">1</div><div class="s-step-emoji">📥</div><div class="s-step-text">Haz clic en <strong>Bandeja de entrada</strong> (barra lateral derecha).</div></div>
+        <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="s-step"><div class="s-step-num">2</div><div class="s-step-emoji">✏️</div><div class="s-step-text">Haz clic en <strong>Escribir un mensaje</strong>.</div></div>
+        <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="s-step"><div class="s-step-num">3</div><div class="s-step-emoji">📚</div><div class="s-step-text">Selecciona el <strong>curso</strong> correspondiente.</div></div>
+        <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="s-step"><div class="s-step-num">4</div><div class="s-step-emoji">👤</div><div class="s-step-text">En <strong>"Insertar o elegir nombres"</strong>, busca <strong>Profesores</strong> o el nombre de tu tutor.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Pasos 5–7 -->
+  <div class="slide s-bg-cream">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <h2 class="s-title" style="font-size:clamp(22px,3.5vw,32px);">📩 Enviar un mensaje en Canvas</h2>
+      <p class="s-subtitle">Pasos 5 a 7</p>
+      <div class="s-steps">
+        <div class="s-step"><div class="s-step-num">5</div><div class="s-step-emoji">🏷️</div><div class="s-step-text">Escribe un <strong>asunto</strong> claro.</div></div>
+        <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="s-step"><div class="s-step-num">6</div><div class="s-step-emoji">💬</div><div class="s-step-text">Redacta tu <strong>mensaje</strong>.</div></div>
+        <div class="s-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 13l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="s-step final"><div class="s-step-num">7</div><div class="s-step-emoji">🚀</div><div class="s-step-text">¡Asegúrate de hacer clic en <strong>Enviar</strong>!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 7: Notificaciones -->
+  <div class="slide s-bg-white">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">🔔</div>
+      <h2 class="s-title">Importante sobre <span class="hl-brick">notificaciones</span></h2>
+      <p class="s-subtitle">Los comentarios en tareas pendientes o sin archivo adjunto pueden no verse de inmediato.</p>
+      <div class="s-cards" style="grid-template-columns:1fr 1fr;max-width:520px;">
+        <div class="s-card brick" style="text-align:center;justify-content:center;"><div class="s-card-emoji" style="margin-bottom:6px;">📩</div><div class="s-card-text"><strong>Mensaje directo</strong> en Canvas</div></div>
+        <div class="s-card brick" style="text-align:center;justify-content:center;"><div class="s-card-emoji" style="margin-bottom:6px;">📧</div><div class="s-card-text"><strong>Correo</strong> institucional</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 8: Revisión tareas -->
+  <div class="slide s-bg-purple">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">✍️</div>
+      <h2 class="s-title">Revisión de <span class="hl-purple">tareas</span></h2>
+      <p class="s-subtitle">Cuando el tutor solicita correcciones, la tarea puede volver a aparecer como:</p>
+      <div class="s-tl-card c-purple" style="text-align:center;">
+        <p style="font-size:clamp(20px,3vw,28px);font-weight:800;color:var(--soft-purple);margin-bottom:8px;">🔄 Pendiente / No entregada</p>
+        <p class="s-tl-text">Esto indica que debes <strong>revisarla y reenviarla</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 9: Regla de Oro -->
+  <div class="slide s-bg-navy">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">⭐</div>
+      <h2 class="s-title">Regla de <span>Oro</span></h2>
+      <p class="s-subtitle">El resumen que necesitas recordar</p>
+      <div class="s-golden-grid">
+        <div class="s-golden-card">
+          <div class="s-golden-label">Si entregas un producto o respondes una solicitud/aclaración al tutor:</div>
+          <div class="s-golden-emoji">💬</div>
+          <div class="s-golden-action"><span>Comentario</span> en la actividad</div>
+        </div>
+        <div class="s-golden-card">
+          <div class="s-golden-label">Si es importante o urgente:</div>
+          <div class="s-golden-emoji">📩</div>
+          <div class="s-golden-action"><span>Mensaje directo</span> o correo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     DECK 2: ALERTAS ACADÉMICAS
+     ════════════════════════════════════════ -->
+<div class="deck" id="deck-alert">
+
+  <!-- Slide 1: Título -->
+  <div class="slide s-bg-navy">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">🔔</div>
+      <h2 class="s-title">¿Qué pasa después de recibir una <span>Alerta Académica</span>?</h2>
+      <p class="s-subtitle">Conozca el proceso, los tiempos y cómo trabajamos juntos.</p>
+    </div>
+  </div>
+
+  <!-- Slide 2: Propósito -->
+  <div class="slide s-bg-green">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">🎯</div>
+      <h2 class="s-title">¿Cuál es el <span class="hl-green">propósito</span>?</h2>
+      <p class="s-subtitle">Crear un plan de acción juntos para que el aprendizaje no se vea perjudicado.</p>
+      <div class="s-pillars">
+        <div class="s-pillar"><div class="s-pillar-emoji">📋</div><div class="s-pillar-label">Seguimiento oportuno</div></div>
+        <div class="s-pillar"><div class="s-pillar-emoji">🤝</div><div class="s-pillar-label">Trabajo en equipo</div></div>
+        <div class="s-pillar"><div class="s-pillar-emoji">🛡️</div><div class="s-pillar-label">Proteger el aprendizaje</div></div>
+        <div class="s-pillar"><div class="s-pillar-emoji">💬</div><div class="s-pillar-label">Cultura de comunicación</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: No es un regaño -->
+  <div class="slide s-bg-warm">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">💡</div>
+      <h2 class="s-title">Una alerta <span class="hl-orange">NO</span> es un regaño</h2>
+      <div class="s-not">
+        <div class="s-not-emoji">🤝</div>
+        <div class="s-not-text">Es una <strong>ALERTA</strong>: una señal para crear un <strong>plan juntos</strong> — padres, estudiantes y colegio — y alcanzar las metas del ciclo escolar a tiempo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Paso 1 -->
+  <div class="slide s-bg-light">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <h2 class="s-title" style="font-size:clamp(20px,3vw,28px);margin-bottom:28px;">⏱️ ¿Qué sucede después?</h2>
+      <div class="s-tl-card">
+        <div class="s-tl-step-num bg-navy">1</div>
+        <div class="s-tl-title">📅 Se generan las alertas en una fecha específica</div>
+        <p class="s-tl-text">La coordinación académica genera las alertas en una fecha determinada del bloque, basándose en el <strong>punteo acumulado</strong> del estudiante hasta ese momento.</p>
+        <span class="s-tl-badge badge-time">📌 Fecha definida por coordinación</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Paso 2 -->
+  <div class="slide s-bg-cream">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-tl-card c-orange">
+        <div class="s-tl-step-num bg-orange">2</div>
+        <div class="s-tl-title">📩 Se envían las alertas a los padres</div>
+        <p class="s-tl-text">Las alertas se envían por <strong>correo electrónico</strong> con el detalle del punteo y las materias en las que el estudiante necesita mejorar.</p>
+        <span class="s-tl-badge badge-action">✉️ Revise su correo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Paso 3 -->
+  <div class="slide s-bg-purple">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-tl-card c-purple">
+        <div class="s-tl-step-num bg-purple">3</div>
+        <div class="s-tl-title">✍️ Los docentes proceden a calificar</div>
+        <p class="s-tl-text">Los tutores revisan entregas y actividades pendientes. Este proceso requiere <strong>tiempo y dedicación</strong> para una revisión oportuna y justa.</p>
+        <span class="s-tl-badge badge-wait">⏳ Requiere tiempo de revisión</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 7: Paso 4 -->
+  <div class="slide s-bg-light">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-tl-card c-teal">
+        <div class="s-tl-step-num bg-teal">4</div>
+        <div class="s-tl-title">🔄 La plataforma se actualiza</div>
+        <p class="s-tl-text">Una vez calificadas las actividades, el sistema reflejará las nuevas notas en <strong>aproximadamente 5 días</strong>.</p>
+        <span class="s-tl-badge badge-wait">📊 ~5 días para actualización</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 8: Paso 5 -->
+  <div class="slide s-bg-green">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-tl-card c-green">
+        <div class="s-tl-step-num bg-green">5</div>
+        <div class="s-tl-title">👀 Revise los avances junto a su hijo/a</div>
+        <p class="s-tl-text">Después de este período, podrá ver los avances actualizados en la plataforma. Le invitamos a <strong>revisar el progreso juntos</strong> y solicitar apoyo si lo necesita.</p>
+        <span class="s-tl-badge badge-action">✅ ¡Momento de revisar juntos!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 9: Cómo apoyar -->
+  <div class="slide s-bg-navy">
+    <div class="slide-inner">
+      <div class="s-brand"><div class="s-brand-dot"></div><span class="s-brand-name">Escolaris</span></div>
+      <div class="s-icon-big">⭐</div>
+      <h2 class="s-title">¿Cómo apoyar <span>desde casa</span>?</h2>
+      <div class="s-cta-grid">
+        <div class="s-cta-card"><div class="s-cta-emoji">📖</div><div class="s-cta-label">Revise junto a su hijo/a las materias pendientes en Canvas.</div></div>
+        <div class="s-cta-card"><div class="s-cta-emoji">🕐</div><div class="s-cta-label">Establezca un horario fijo de estudio diario.</div></div>
+        <div class="s-cta-card"><div class="s-cta-emoji">📩</div><div class="s-cta-label">Comuníquese con el tutor o la coordinación si tiene dudas.</div></div>
+        <div class="s-cta-card"><div class="s-cta-emoji">💪</div><div class="s-cta-label">Motive a su hijo/a: ¡juntos podemos alcanzar las metas!</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAVIGATION -->
+<button class="nav-home" id="navHome" onclick="goHome()" style="display:none;">← Inicio</button>
+<div class="nav-arrows" id="navArrows" style="display:none;">
+  <button class="nav-btn nav-prev" onclick="prevSlide()">‹</button>
+  <button class="nav-btn nav-next" onclick="nextSlide()">›</button>
+</div>
+<div class="slide-counter" id="slideCounter" style="display:none;"></div>
+
+<script>
+let currentDeck=null, currentSlide=0;
+
+function openDeck(name){
+  document.getElementById('deck-cover').classList.remove('active');
+  currentDeck=document.getElementById('deck-'+name);
+  currentDeck.classList.add('active');
+  currentSlide=0;
+  showSlide();
+  document.getElementById('navHome').style.display='block';
+  document.getElementById('navArrows').style.display='flex';
+  document.getElementById('slideCounter').style.display='block';
+}
+
+function goHome(){
+  if(currentDeck) currentDeck.classList.remove('active');
+  currentDeck=null;
+  document.getElementById('deck-cover').classList.add('active');
+  document.getElementById('navHome').style.display='none';
+  document.getElementById('navArrows').style.display='none';
+  document.getElementById('slideCounter').style.display='none';
+}
+
+function getSlides(){
+  return currentDeck?currentDeck.querySelectorAll('.slide'):[];
+}
+
+function showSlide(){
+  const slides=getSlides();
+  slides.forEach((s,i)=>s.classList.toggle('active',i===currentSlide));
+  document.querySelector('.nav-prev').disabled=currentSlide===0;
+  document.querySelector('.nav-next').disabled=currentSlide===slides.length-1;
+  document.getElementById('slideCounter').textContent=(currentSlide+1)+' / '+slides.length;
+}
+
+function nextSlide(){
+  const slides=getSlides();
+  if(currentSlide<slides.length-1){currentSlide++;showSlide();}
+}
+
+function prevSlide(){
+  if(currentSlide>0){currentSlide--;showSlide();}
+}
+
+// Keyboard navigation
+document.addEventListener('keydown',e=>{
+  if(!currentDeck) return;
+  if(e.key==='ArrowRight'||e.key===' ') nextSlide();
+  if(e.key==='ArrowLeft') prevSlide();
+  if(e.key==='Escape') goHome();
+});
+
+// Touch/swipe support
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;});
+document.addEventListener('touchend',e=>{
+  if(!currentDeck) return;
+  const diff=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(diff)>60){
+    if(diff<0) nextSlide();
+    else prevSlide();
+  }
+});
+</script>
+
+</body>
+</html>
